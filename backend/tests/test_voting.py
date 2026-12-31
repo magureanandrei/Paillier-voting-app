@@ -240,3 +240,24 @@ def test_ballots_are_returned_in_shuffled_order(db, setup):
         vote(db, setup, i, i % 3)
     orders = {tuple(b.id for b in list_ballots(db, setup["motion"].id)) for _ in range(20)}
     assert len(orders) > 1
+
+
+# ---- Added with the API layer ----------------------------------------------------
+
+
+def test_clerk_cannot_check_in(db, setup):
+    with pytest.raises(VoteError) as e:
+        check_in(db, sitting_id=setup["sitting"].id, member_id=setup["clerk"].id)
+    assert code_of(e) == "not_eligible"
+
+
+def test_tally_rejects_key_with_right_modulus_but_wrong_lambda(db, setup):
+    from dataclasses import replace
+
+    vote(db, setup, 0, 0)
+    close_motion(db, setup["motion"].id)
+    broken = replace(setup["private"], lam=setup["private"].lam + 2)
+    with pytest.raises(VoteError) as e:
+        tally(db, setup["motion"].id, broken)
+    assert code_of(e) == "wrong_key"
+    assert tally(db, setup["motion"].id, setup["private"])["totals"] == [1, 0, 0]

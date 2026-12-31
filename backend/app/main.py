@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from .api import create_app
+
+app = create_app()
 
 app = FastAPI(title="Paillier Voting API")
 

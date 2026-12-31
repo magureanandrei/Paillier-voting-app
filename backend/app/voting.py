@@ -113,6 +113,8 @@ def check_in(db: Session, *, sitting_id: int, member_id: int) -> None:
     member = db.get(Member, member_id)
     if member is None or not member.active:
         raise VoteError("no_member", "member not found or inactive")
+    if member.role != ROLE_MEMBER:
+        raise VoteError("not_eligible", "only members check in to a sitting")
     if db.get(Sitting, sitting_id) is None:
         raise VoteError("no_sitting", "sitting not found")
     if db.get(Presence, (sitting_id, member_id)) is None:
@@ -208,6 +210,9 @@ def tally(db: Session, motion_id: int, private_key: PrivateKey) -> dict:
     public = PublicKey(n=int(motion.public_key_n, 16))
     if private_key.public_key.n != public.n:
         raise VoteError("wrong_key", "this private key does not belong to this motion")
+    # A key with the right modulus but wrong lambda/mu would silently produce garbage totals.
+    if private_key.decrypt(public.encrypt(7)) != 7:
+        raise VoteError("wrong_key", "this private key is invalid and cannot decrypt")
 
     ballots = list_ballots(db, motion_id)
     totals = []
