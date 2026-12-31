@@ -84,7 +84,14 @@ def test_plaintext_out_of_range(keys):
 def test_wrong_key_does_not_decrypt(keys):
     public, _ = keys
     _, other_private = generate_keypair(512)
-    assert other_private.decrypt(public.encrypt(7)) != 7
+    ciphertext = public.encrypt(7)
+    try:
+        result = other_private.decrypt(ciphertext)
+    except ValueError:
+        # The other key has a smaller modulus and rejects the ciphertext as out of range.
+        # That is also a failure to decrypt, so it counts as correct behaviour.
+        return
+    assert result != 7
 
 
 # ---- Homomorphic properties --------------------------------------------------

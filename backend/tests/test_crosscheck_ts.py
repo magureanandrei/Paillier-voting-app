@@ -25,15 +25,16 @@ def keys():
 
 def run_ts(request: dict) -> dict:
     proc = subprocess.run(
-        ["node", str(SCRIPT)],
+        # The flag lets Node 22.6 - 22.17 run .ts files too (it is the default from 22.18).
+        ["node", "--experimental-strip-types", str(SCRIPT)],
         input=json.dumps(request),
         capture_output=True,
         text=True,
         timeout=120,
     )
     if proc.returncode != 0:
-        if "ERR_UNKNOWN_FILE_EXTENSION" in proc.stderr:
-            pytest.skip("this Node version cannot run .ts files directly (needs 22.18+)")
+        if "ERR_UNKNOWN_FILE_EXTENSION" in proc.stderr or "bad option" in proc.stderr:
+            pytest.skip("this Node version cannot run .ts files directly (needs 22.6+)")
         pytest.fail(f"node failed:\n{proc.stderr}")
     return json.loads(proc.stdout)
 
