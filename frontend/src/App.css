@@ -1,7 +1,6 @@
 /* ---------- Page grid ----------
-   Mobile: brand, headline, sign-in, specimen, steps in one column.
-   Desktop: the story on paper at the left, a full-height green "bench" with the sign-in slip at the right.
-   All spacing and sizes come from the tokens in index.css (4px grid, one type scale). */
+   Mobile: name and description, then the sign-in. Desktop: the name centered on paper at the left,
+   a full-height green "bench" with the sign-in slip at the right. Sizes come from the tokens in index.css. */
 
 .page {
   --gutter: clamp(1.25rem, 4vw, 4rem);
@@ -9,50 +8,22 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    'brand'
     'hero'
-    'bench'
-    'specimen'
-    'steps';
-  grid-template-rows: auto auto auto auto 1fr;
+    'bench';
+  grid-template-rows: auto 1fr;
 }
 
 @media (min-width: 62rem) {
   .page {
     grid-template-columns: minmax(0, 1fr) minmax(22rem, 26rem);
-    grid-template-areas:
-      'brand bench'
-      'hero bench'
-      'specimen bench'
-      'steps bench';
-    /* slack above the hero and below the steps, so the story sits centered */
-    grid-template-rows: auto 1fr auto 1fr;
+    grid-template-areas: 'hero bench';
+    grid-template-rows: 1fr;
   }
 }
 
-.brand,
-.hero,
-.specimen,
-.steps {
-  width: 100%;
-  max-width: 64rem;
-  padding-inline: var(--gutter);
-  justify-self: start;
-}
-
-/* ---------- Brand ---------- */
-
-.brand {
-  grid-area: brand;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding-top: var(--space-6);
-}
-
 .mark {
-  width: 2rem;
-  height: 2rem;
+  width: 3rem;
+  height: 3rem;
   color: var(--bench);
 }
 
@@ -62,17 +33,19 @@
   }
 }
 
-.brand-name {
-  font-family: var(--serif);
-  font-size: var(--text-lg);
-}
-
 /* ---------- Hero ---------- */
+
+
 
 .hero {
   grid-area: hero;
-  align-self: end;
-  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--gutter);
+  text-align: center;
 }
 
 .hero-title {
@@ -83,11 +56,8 @@
   letter-spacing: -0.025em;
 }
 
-.hero-line {
-  display: block;
-}
-
-.hero-line-quiet {
+.hero-desc {
+  font-size: var(--text-lg);
   color: var(--muted);
 }
 
@@ -240,205 +210,7 @@
   background: var(--offline);
 }
 
-/* ---------- Specimen: what you mark, and what the server receives ----------
-   Mobile: stacked, joined by a vertical line. Desktop: side by side, joined by a horizontal line. */
-
-.specimen {
-  grid-area: specimen;
-  margin-top: var(--space-10);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.slip-example {
-  max-width: 18rem;
-}
-
-.slip-example-body {
-  padding: var(--space-5) var(--space-5) var(--space-6);
-  background: var(--slip);
-  border: 1px solid var(--rule);
-  border-left: 2px dashed var(--rule-strong);
-}
-
-.slip-motion {
-  padding-bottom: var(--space-3);
-  margin-bottom: var(--space-3);
-  border-bottom: 1px solid var(--rule);
-  font-family: var(--serif);
-  font-size: var(--text-lg);
-}
-
-.slip-options {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.slip-option {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.slip-box {
-  display: grid;
-  place-items: center;
-  width: var(--space-6);
-  height: var(--space-6);
-  border: 1.5px solid var(--ink);
-}
-
-.cross {
-  width: var(--space-5);
-  height: var(--space-5);
-  fill: none;
-  stroke: var(--seal);
-  stroke-width: 2.1;
-  stroke-linecap: round;
-}
-
-.cross path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: draw-cross 500ms var(--ease) both;
-}
-
-.cross path:nth-child(2) {
-  animation-delay: 450ms;
-}
-
-@keyframes draw-cross {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-figcaption {
-  margin-top: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
-.seal-link {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-4) 0 var(--space-4) var(--space-6);
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
-.seal-link::before {
-  content: '';
-  width: 1px;
-  height: var(--space-10);
-  background: var(--ink);
-}
-
-.cipher {
-  max-width: 40rem;
-}
-
-.cipher-text {
-  max-height: 7.5rem;
-  overflow: hidden;
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--rule);
-  border-left: 2px solid var(--ink);
-  font-family: var(--mono);
-  font-size: var(--text-xs);
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-  color: var(--ink);
-  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
-  mask-image: linear-gradient(to bottom, #000 50%, transparent);
-}
-
-@media (min-width: 48rem) {
-  .specimen {
-    grid-template-columns: 18rem 7rem minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .seal-link {
-    flex-direction: column;
-    gap: var(--space-2);
-    margin: var(--space-10) var(--space-2) 0;
-    text-align: center;
-  }
-
-  .seal-link::before {
-    order: 1;
-    width: 100%;
-    height: 1px;
-  }
-}
-
-/* ---------- How a ballot travels (a real sequence, so it is numbered) ---------- */
-
-.steps {
-  grid-area: steps;
-  align-self: start;
-  margin-top: var(--space-10);
-  padding-bottom: var(--space-8);
-}
-
-.steps-list {
-  counter-reset: step;
-}
-
-.step {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  column-gap: var(--space-2);
-  padding: var(--space-4) 0;
-  border-top: 1px solid var(--rule);
-}
-
-.step::before {
-  content: counter(step);
-  grid-row: span 2;
-  font-family: var(--serif);
-  font-size: var(--text-xl);
-  line-height: 1.1;
-  color: var(--muted);
-}
-
-.step-title {
-  font-size: var(--text-md);
-  font-weight: 600;
-}
-
-.step-text {
-  max-width: 36rem;
-  margin-top: var(--space-1);
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
-@media (min-width: 48rem) {
-  .steps-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--space-6);
-  }
-
-  .step {
-    display: block;
-  }
-
-  .step::before {
-    display: block;
-    margin-bottom: var(--space-2);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .cross path {
-    animation: none;
-  }
-
   .action {
     transition: none;
   }

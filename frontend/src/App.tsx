@@ -3,7 +3,6 @@ import type { FormEvent } from 'react'
 import './App.css'
 import { ApiError, clearSession, loadSession, login, saveSession, serverIsOnline } from './api'
 import type { Session } from './api'
-import { SAMPLE_CIPHERTEXT, SAMPLE_CIPHERTEXT_DIGITS } from './sampleBallot'
 
 type ServerStatus = 'checking' | 'online' | 'offline'
 
@@ -13,12 +12,6 @@ const STATUS_TEXT: Record<ServerStatus, string> = {
   offline: 'Server offline',
 }
 
-const STEPS = [
-  { title: 'Sealed in your browser', text: 'Encrypted before it is sent' },
-  { title: 'Added while sealed', text: 'Multiplied together, never opened' },
-  { title: 'Only the total is opened', text: 'One number decrypted, no ballots' },
-]
-
 function BallotBoxMark() {
   return (
     <svg className="mark" viewBox="0 0 32 32" aria-hidden="true">
@@ -26,55 +19,6 @@ function BallotBoxMark() {
       <rect x="4" y="14" width="24" height="15" fill="currentColor" />
       <rect x="10" y="17.5" width="12" height="2" fill="var(--paper)" />
     </svg>
-  )
-}
-
-function PencilCross() {
-  return (
-    <svg className="cross" viewBox="0 0 24 24" aria-hidden="true">
-      <path pathLength="1" d="M5 5.5 C9 9 14 15 19 19.5" />
-      <path pathLength="1" d="M19 4.5 C15 9 10 15 5 19" />
-    </svg>
-  )
-}
-
-function Specimen() {
-  const options = [
-    { label: 'For', marked: true },
-    { label: 'Against', marked: false },
-    { label: 'Abstain', marked: false },
-  ]
-  return (
-    <section className="specimen" aria-labelledby="specimen-title">
-      <h2 id="specimen-title" className="visually-hidden">
-        An example ballot, and what the server receives for it
-      </h2>
-
-      <figure className="slip-example">
-        <div className="slip-example-body">
-          <p className="slip-motion">Budget for the year 2027</p>
-          <ul className="slip-options">
-            {options.map((o) => (
-              <li key={o.label} className="slip-option">
-                <span className="slip-box">{o.marked && <PencilCross />}</span>
-                <span>{o.label}</span>
-                {o.marked && <span className="visually-hidden">(marked)</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <figcaption>What you mark</figcaption>
-      </figure>
-
-      <p className="seal-link">Sealed in your browser</p>
-
-      <figure className="cipher">
-        <p className="cipher-text">{SAMPLE_CIPHERTEXT}</p>
-        <figcaption>
-          What the server receives, cut short from {SAMPLE_CIPHERTEXT_DIGITS.toLocaleString('en-US')} digits
-        </figcaption>
-      </figure>
-    </section>
   )
 }
 
@@ -187,16 +131,11 @@ function App() {
 
   return (
     <div className="page">
-      <header className="brand">
-        <BallotBoxMark />
-        <span className="brand-name">Paillier Voting</span>
-      </header>
 
       <section className="hero">
-        <h1 className="hero-title">
-          <span className="hero-line">Every vote counted</span>
-          <span className="hero-line hero-line-quiet">No vote read</span>
-        </h1>
+        <BallotBoxMark />
+        <h1 className="hero-title">Paillier Voting</h1>
+        <p className="hero-desc">Secret ballots for a parliament session, built on Paillier encryption</p>
       </section>
 
       <aside className="bench">
@@ -212,22 +151,6 @@ function App() {
           </p>
         </div>
       </aside>
-
-      <Specimen />
-
-      <section className="steps" aria-labelledby="steps-title">
-        <h2 id="steps-title" className="visually-hidden">
-          How a ballot travels
-        </h2>
-        <ol className="steps-list">
-          {STEPS.map((s) => (
-            <li key={s.title} className="step">
-              <h3 className="step-title">{s.title}</h3>
-              <p className="step-text">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
     </div>
   )
 }
