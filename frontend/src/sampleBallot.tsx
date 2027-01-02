@@ -1,0 +1,6 @@
+// A real encrypted ballot entry: Enc(1) under a throwaway 2048-bit Paillier key, cut short.
+// The full ciphertext is 1,024 hexadecimal digits. Shown on the sign-in page as a specimen.
+export const SAMPLE_CIPHERTEXT =
+  '3c07177c746a8d73f7916d7caee225baecc93c7eb4ff135175cf7d2ff2fe509123464ade10887093e4c772b4a77fd6d4b1f7ad97a0a4920146cb402cca6cc19a347c7acdb12fa57a165439d5d22bce4dde92772ac815c2288cae9fe27c1c551dcc69d414d24510c50d5ba4b8009eab1cbb726dcb2764660825a52c3ca15f750977a668826bce7f08371066be836852293a332a1ca93235b063e0c5f7ef6ec791b74519d22cb008d6b3888f83167a4aa46835da58011cca2ab5af32e733d406779433daa7bd62ded5f52c4cd815cc212345dec498497fa2a4'
+
+export const SAMPLE_CIPHERTEXT_DIGITS = 1024
